@@ -1,0 +1,15 @@
+{
+  "node-feature": {
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "features": {
+      "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+      "claude-code": {}
+    }
+  },
+  "pinned-version": {
+    "image": "mcr.microsoft.com/devcontainers/base:debian",
+    "features": {
+      "claude-code": { "version": "2.1.311" }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "claude-code",
+  "version": "1.0.0",
+  "name": "Claude Code (npm, configurable registry)",
+  "description": "Installs Claude Code with npm from a configurable registry, plus Node.js if the image has none. The remote user owns the install, so Claude Code updates itself in place.",
+  "documentationURL": "https://github.com/craigloewen-msft/devcontainer-claude-code/tree/main/src/claude-code",
+  "licenseURL": "https://github.com/craigloewen-msft/devcontainer-claude-code/blob/main/LICENSE",
+  "options": {
+    "version": {
+      "type": "string",
+      "proposals": ["latest", "stable"],
+      "default": "latest",
+      "description": "Claude Code version or npm dist-tag."
+    },
+    "registry": {
+      "type": "string",
+      "default": "https://registry.npmjs.org/",
+      "description": "npm registry to install and update from. Set as the container's global npm registry."
+    },
+    "nodeVersion": {
+      "type": "string",
+      "default": "22",
+      "description": "Node.js major version to install when the image has no Node.js (Claude Code needs 22 or later)."
+    },
+    "nodeMirror": {
+      "type": "string",
+      "default": "https://nodejs.org/dist",
+      "description": "Where Node.js release tarballs are downloaded from (glibc images)."
+    }
+  },
+  "containerEnv": {
+    "PATH": "/usr/local/share/npm-global/bin:${PATH}"
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/node"
+  ]
+}
