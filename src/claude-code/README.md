@@ -24,6 +24,8 @@ itself in place.
 * **Updates:** the remote user owns the install (`/usr/local/share/npm-global`, or nvm's
   folder with the Node feature), so `claude update` and Claude's auto-updater work in the
   container. Rebuilding gets the latest version.
+  If the container's user gets a different UID after the build (`updateRemoteUserUID` on
+  Linux hosts whose UID isn't 1000), Claude Code runs but can't update itself.
 * **Private registries:** set `registry` to a mirror or proxy if `registry.npmjs.org` is
   blocked. With the Node feature, also set its `"pnpmVersion": "none"`, since it installs
   pnpm from npmjs.
